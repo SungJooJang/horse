@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>다그닥다그</title>
+	<style>
+		.center{height: 100vh; margin: 0; display: flex; max-width: 90%; justify-content: center; align-items: center;}
+	</style>
+</head>
+<body>
+<audio id="horseSd" src="horseSd.mp3" loop></audio>
+<video id="horseV" class="center" loop>
+	<source src="horseV.mp4" type="video/mp4" loop>
+</video>
+
+<script>
+	const horseSd = document.getElementById("horseSd")
+	const horseV = document.getElementById("horseV")
+
+	let horsePlay = false;
+	horseV.onclick = function(){
+		if(horseV.playbackRate > 7){
+			horseSd.playbackRate = 1;
+			horseV.playbackRate = 1;
+		}else{
+			horseSd.playbackRate *= 1.5;
+			horseV.playbackRate *= 1.5;
+		}
+
+		if(!horsePlay){
+			horseSd.play();
+			horseV.play();
+			horseSd.loop = true;
+			horseV.loop = true;
+			horsePlay = true; 
+		}
+	}
+		
+</script>
+
+
+
+</body>
+</html>
